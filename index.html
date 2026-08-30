@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Akıllı Asistan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            height: 80vh;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .language-toggle {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+
+        .user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 3px;
+        }
+
+        .assistant .message-content {
+            background: #e9ecef;
+            color: #333;
+            border-bottom-left-radius: 3px;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .input-area {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            animation: bounce 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        .scroll-to-bottom {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 600px) {
+            .message-content {
+                max-width: 90%;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Assistant</h1>
+            <div class="language-toggle">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="tr">Türkçe</button>
+            </div>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message assistant">
+                <div class="message-content">
+                    <span id="greeting">Hello! I'm your AI assistant. I can help you with coding, answer questions, and have endless conversations. How can I help you today?</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input 
+                type="text" 
+                class="input-field" 
+                id="userInput" 
+                placeholder="Type your message..."
+                autocomplete="off"
+            >
+            <button class="send-btn" id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const langBtns = document.querySelectorAll('.lang-btn');
+        let currentLanguage = 'en';
+
+        const translations = {
+            en: {
+                greeting: "Hello! I'm your AI assistant. I can help you with coding, answer questions, and have endless conversations. How can I help you today?",
+                placeholder: "Type your message...",
+                thinking: "Thinking..."
+            },
+            tr: {
+                greeting: "Merhaba! Ben sizin AI asistanınız. Kodlama konusunda yardımcı olabilirim, soruları cevaplayabilirim ve sonsuz şekilde konuşabilirim. Size nasıl yardımcı olabilirim?",
+                placeholder: "Mesajınızı yazın...",
+                thinking: "Düşünüyor..."
+            }
+        };
+
+        // Language switching
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentLanguage = btn.dataset.lang;
+                userInput.placeholder = translations[currentLanguage].placeholder;
+            });
+        });
+
+        // Knowledge base for AI responses
+        const knowledgeBase = {
+            greetings: ['hello', 'hi', 'hey', 'merhaba', 'selam', 'merhaba'],
+            coding: ['code', 'program', 'javascript', 'python', 'html', 'css', 'kodlama', 'kod', 'python', 'javascript', 'html', 'css'],
+            help: ['help', 'assist', 'yardım', 'destek', 'nasıl'],
+            bye: ['goodbye', 'bye', 'exit', 'quit', 'hoşça kalın', 'bye', 'çıkış']
+        };
+
+        function generateResponse(userMessage) {
+            const message = userMessage.toLowerCase().trim();
+
+            // Greeting responses
+            if (knowledgeBase.greetings.some(word => message.includes(word))) {
+                return currentLanguage === 'en' 
+                    ? "Hello! I'm here to help. What would you like to talk about?"
+                    : "Merhaba! Sizin yardımcınızım. Ne hakkında konuşmak istiyorsunuz?";
+            }
+
+            // Coding help
+            if (knowledgeBase.coding.some(word => message.includes(word))) {
+                if (message.includes('javascript') || message.includes('js')) {
+                    return currentLanguage === 'en'
+                        ? `Sure! Here's a JavaScript example:\n\n${generateCodeExample('js')}`
+                        : `Tabii! İşte bir JavaScript örneği:\n\n${generateCodeExample('js')}`;
+                }
+                if (message.includes('python')) {
+                    return currentLanguage === 'en'
+                        ? `Sure! Here's a Python example:\n\n${generateCodeExample('py')}`
+                        : `Tabii! İşte bir Python örneği:\n\n${generateCodeExample('py')}`;
+                }
+                return currentLanguage === 'en'
+                    ? "I can help with coding! Which language would you like to learn about?"
+                    : "Kodlama konusunda yardımcı olabilirim! Hangi dili öğrenmek istiyorsunuz?";
+            }
+
+            // Help requests
+            if (knowledgeBase.help.some(word => message.includes(word))) {
+                return currentLanguage === 'en'
+                    ? "I can help you with:\n• Coding questions\n• Problem solving\n• Programming tutorials\n• General questions\n\nWhat do you need?"
+                    : "Size şunlarda yardımcı olabilirim:\n• Kodlama soruları\n• Problem çözümü\n• Programlama dersleri\n• Genel sorular\n\nNeye ihtiyacınız var?";
+            }
+
+            // Goodbye
+            if (knowledgeBase.bye.some(word => message.includes(word))) {
+                return currentLanguage === 'en'
+                    ? "Goodbye! Feel free to come back anytime. Have a great day! 👋"
+                    : "Hoşça kalın! İstediğiniz zaman geri dönebilirsiniz. Harika bir gün geçirin! 👋";
+            }
+
+            // Default responses for general questions
+            const responses = {
+                en: [
+                    "That's an interesting question! I'd be happy to discuss it further.",
+                    "Great question! Tell me more about what you're thinking.",
+                    "I understand. Can you provide more details?",
+                    "Interesting! What would you like to know more about?"
+                ],
+                tr: [
+                    "İlginç bir soru! Bunu daha fazla tartışmaktan mutlu olurum.",
+                    "Harika soru! Daha fazla bilgi ver, neler düşünüyorsun?",
+                    "Anladım. Daha fazla detay verebilir misin?",
+                    "İlginç! Daha fazla ne hakkında bilmek istiyorsun?"
+                ]
+            };
+
+            const responseList = responses[currentLanguage];
+            return responseList[Math.floor(Math.random() * responseList.length)];
+        }
+
+        function generateCodeExample(language) {
+            const examples = {
+                js: 'function greeting(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greeting("World"));',
+                py: 'def greeting(name):\n    return f"Hello, {name}!"\n\nprint(greeting("World"))'
+            };
+            return examples[language];
+        }
+
+        function addMessage(text, sender = 'user') {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+
+            // Handle code blocks
+            if (text.includes('function') || text.includes('def ')) {
+                const parts = text.split('\n\n');
+                parts.forEach(part => {
+                    if (part.includes('function') || part.includes('def ')) {
+                        const codeBlock = document.createElement('pre');
+                        codeBlock.className = 'code-block';
+                        codeBlock.textContent = part;
+                        contentDiv.appendChild(codeBlock);
+                    } else {
+                        const span = document.createElement('span');
+                        span.textContent = part;
+                        contentDiv.appendChild(span);
+                    }
+                });
+            } else {
+                contentDiv.textContent = text;
+            }
+
+            messageDiv.appendChild(contentDiv);
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message assistant';
+            messageDiv.id = 'typingIndicator';
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'typing-dot';
+                contentDiv.appendChild(dot);
+            }
+
+            messageDiv.appendChild(contentDiv);
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            userInput.value = '';
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Simulate thinking time and generate response
+            setTimeout(() => {
+                removeTypingIndicator();
+                const response = generateResponse(message);
+                addMessage(response, 'assistant');
+            }, 1000 + Math.random() * 1000);
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Initialize
+        userInput.placeholder = translations[currentLanguage].placeholder;
+    </script>
+</body>
+</html>
