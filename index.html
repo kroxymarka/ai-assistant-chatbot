@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KROXY AI — ChatGPT UI (Puter.js Free)</title>
-  <script src="https://js.puter.com/v2/"></script>
+  <title>KROXY AI — OpenRouter Free + Ollama</title>
   <style>
     :root {
       --bg: #0f0f10;
@@ -35,9 +34,8 @@
       overflow: hidden;
     }
 
-    /* Sol Panel (ChatGPT Sidebar) */
     .sidebar {
-      width: 260px;
+      width: 270px;
       background: var(--sidebar);
       border-right: 1px solid var(--border);
       display: flex;
@@ -50,7 +48,7 @@
     .brand {
       font-weight: 700;
       font-size: 15px;
-      padding: 8px 10px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,7 +59,7 @@
 
     .new-chat-btn {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel);
@@ -71,8 +69,8 @@
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      transition: background 0.15s;
+      justify-content: center;
+      gap: 6px;
     }
     .new-chat-btn:hover { background: var(--panel-hover); }
 
@@ -104,12 +102,17 @@
       padding-top: 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       font-size: 12px;
       color: var(--muted);
     }
 
-    .side-footer input {
+    .side-footer label {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .side-footer input, .side-footer select {
       width: 100%;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -120,13 +123,11 @@
       outline: none;
     }
 
-    /* Əsas Chat Sahəsi */
     .main {
       flex: 1;
       display: flex;
       flex-direction: column;
       min-width: 0;
-      position: relative;
     }
 
     .topbar {
@@ -198,13 +199,8 @@
       font-size: 14px;
     }
 
-    .msg {
-      display: flex;
-      width: 100%;
-    }
-    .msg.user {
-      justify-content: flex-end;
-    }
+    .msg { display: flex; width: 100%; }
+    .msg.user { justify-content: flex-end; }
     .msg.user .bubble {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -223,7 +219,6 @@
       color: var(--text);
     }
 
-    /* Alt Yazışma Qutusu (ChatGPT Composer) */
     .composer-area {
       padding: 12px 16px 18px;
       display: flex;
@@ -244,9 +239,7 @@
       gap: 10px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
-    .composer-box:focus-within {
-      border-color: #4b4b52;
-    }
+    .composer-box:focus-within { border-color: #4b4b52; }
 
     #prompt {
       width: 100%;
@@ -288,9 +281,7 @@
       cursor: pointer;
       max-width: 220px;
     }
-    .pill-select:hover {
-      background: var(--panel-hover);
-    }
+    .pill-select:hover { background: var(--panel-hover); }
 
     .send-btn {
       width: 34px;
@@ -305,12 +296,8 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: transform 0.1s, opacity 0.15s;
     }
-    .send-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
+    .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .hint {
       font-size: 11px;
@@ -338,13 +325,34 @@
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <span>KROXY AI</span>
-        <span style="font-size:11px; color:var(--muted);">FREE</span>
+        <span style="font-size:11px; color:var(--muted);">NO PHONE / FREE</span>
       </div>
       <button class="new-chat-btn" id="newChatBtn">+ Yeni söhbət</button>
       <div class="chat-list" id="chatList"></div>
+
       <div class="side-footer">
-        <label for="mcpEndpoint">Roblox Studio MCP Bridge (opsional)</label>
-        <input id="mcpEndpoint" placeholder="http://127.0.0.1:3000/mcp" />
+        <div>
+          <label for="providerSelect">Provayder</label>
+          <select id="providerSelect">
+            <option value="openrouter">OpenRouter (:free API)</option>
+            <option value="ollama">Ollama (Lokal, API-siz)</option>
+          </select>
+        </div>
+
+        <div id="apiKeyWrap">
+          <label for="apiKey">OpenRouter API Key</label>
+          <input id="apiKey" type="password" placeholder="sk-or-v1-..." />
+        </div>
+
+        <div>
+          <label for="baseUrl">Base URL</label>
+          <input id="baseUrl" value="https://openrouter.ai/api/v1" />
+        </div>
+
+        <div>
+          <label for="mcpEndpoint">Roblox Studio MCP Bridge (opsional)</label>
+          <input id="mcpEndpoint" placeholder="http://127.0.0.1:3000/mcp" />
+        </div>
         <button class="new-chat-btn" id="testMcp" style="padding:7px 10px; font-size:12px;">MCP Test</button>
       </div>
     </aside>
@@ -353,21 +361,16 @@
       <header class="topbar">
         <div style="display:flex; align-items:center; gap:10px;">
           <button class="mobile-menu-btn" id="menuBtn">☰</button>
-          <span style="font-size:14px; font-weight:600;" id="headerModel">openai/gpt-6-luna</span>
+          <span style="font-size:14px; font-weight:600;" id="headerModel">OpenRouter Free</span>
         </div>
         <div class="status-pill">
           <span class="dot" id="statusDot"></span>
-          <span id="statusText">Hazırdır (API açarsız)</span>
+          <span id="statusText">Hazırdır</span>
         </div>
       </header>
 
       <div class="messages-wrap" id="messagesWrap">
-        <div class="messages" id="messages">
-          <div class="empty-state" id="emptyState">
-            <h1>Bu gün nə yaradaq?</h1>
-            <p>Aşağıdan modeli və sürətini seçib sualını və ya Luau/MCP sorğunu yaz.</p>
-          </div>
-        </div>
+        <div class="messages" id="messages"></div>
       </div>
 
       <div class="composer-area">
@@ -375,44 +378,49 @@
           <textarea id="prompt" rows="1" placeholder="KROXY AI-a yaz..." required></textarea>
           <div class="composer-controls">
             <div class="select-group">
-              <select id="modelSelect" class="pill-select" title="Model seç">
-                <option value="openai/gpt-6-luna">GPT-6 Luna (Pulsuz)</option>
-                <option value="google/gemini-3.8-flash">Gemini 3.8 Flash</option>
-                <option value="deepseek/deepseek-v4-pro">DeepSeek V4 Pro</option>
-                <option value="anthropic/claude-opus-5-5">Claude Opus 5.5</option>
-                <option value="google/gemma-4-31b-it">Gemma 4 31B</option>
-                <option value="meta-llama/llama-4-maverick">Llama 4 Maverick</option>
-                <option value="mistralai/mistral-small-2603">Mistral Small 4</option>
-              </select>
+              <select id="modelSelect" class="pill-select" title="Model seç"></select>
 
               <select id="speedSelect" class="pill-select" title="Sürət / Düşünmə gücü">
-                <option value="none">⚡ Sürətli (Instant)</option>
-                <option value="low">🚀 Yüngül (Low)</option>
+                <option value="low">⚡ Sürətli (Low)</option>
                 <option value="medium" selected>⚖️ Balanslı (Medium)</option>
                 <option value="high">🧠 Dərin (High)</option>
-                <option value="xhigh">🔥 Maksimum (xHigh)</option>
               </select>
 
-              <button type="button" id="refreshModels" class="pill-select" title="Bütün Puter modellərini yüklə">↻ Siyahı</button>
+              <button type="button" id="refreshModels" class="pill-select" title="Aktiv modelləri yüklə">↻ Siyahı</button>
             </div>
 
             <button type="submit" class="send-btn" id="sendBtn" title="Göndər">↑</button>
           </div>
         </form>
-        <div class="hint">Puter.js ilə API açarı və kart olmadan işləyir. Faylı GitHub Pages və ya localhost-da aç.</div>
+        <div class="hint">Kart və nömrə tələb etmir. OpenRouter üçün açarı sol panelə yaz, Ollama üçün isə lokalda `ollama serve` işləsin.</div>
       </div>
     </main>
   </div>
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const STORAGE_KEY = "kroxy_chatgpt_puter_v2";
+    const STORAGE_KEY = "kroxy_or_ollama_free_v1";
+
+    const DEFAULT_MODELS = {
+      openrouter: [
+        { id: "openrouter/auto", name: "Auto (OpenRouter Free)" }
+      ],
+      ollama: [
+        { id: "qwen2.5-coder:7b", name: "qwen2.5-coder:7b (Luau/Kod)" },
+        { id: "llama3.1:8b", name: "llama3.1:8b" },
+        { id: "gemma3:4b", name: "gemma3:4b (Sürətli)" }
+      ]
+    };
+
     let state = {
-      chats: [],
-      activeId: null,
-      model: "openai/gpt-6-luna",
+      provider: "openrouter",
+      apiKey: "",
+      baseUrl: "https://openrouter.ai/api/v1",
+      mcpEndpoint: "",
+      model: "openrouter/auto",
       speed: "medium",
-      mcpEndpoint: ""
+      activeId: null,
+      chats: []
     };
 
     function setStatus(text, isErr = false) {
@@ -421,11 +429,69 @@
     }
 
     function saveState() {
+      state.provider = $("providerSelect").value;
+      state.apiKey = $("apiKey").value.trim();
+      state.baseUrl = $("baseUrl").value.trim().replace(/\/+$/, "");
+      state.mcpEndpoint = $("mcpEndpoint").value.trim();
       state.model = $("modelSelect").value;
       state.speed = $("speedSelect").value;
-      state.mcpEndpoint = $("mcpEndpoint").value.trim();
-      $("headerModel").textContent = state.model;
+      $("headerModel").textContent = `${state.provider === "ollama" ? "Ollama" : "OpenRouter"} · ${state.model}`;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyProviderUI() {
+      const p = $("providerSelect").value;
+      const isOllama = p === "ollama";
+      $("apiKeyWrap").style.display = isOllama ? "none" : "block";
+      $("baseUrl").value = isOllama ? "http://localhost:11434/v1" : "https://openrouter.ai/api/v1";
+      fillModelSelect(DEFAULT_MODELS[p] || []);
+      saveState();
+    }
+
+    function fillModelSelect(list) {
+      const sel = $("modelSelect");
+      const prev = state.model;
+      sel.innerHTML = "";
+      list.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.name || m.id;
+        sel.appendChild(opt);
+      });
+      if (list.some((m) => m.id === prev)) sel.value = prev;
+      else if (list.length) sel.value = list[0].id;
+    }
+
+    async function refreshModels() {
+      saveState();
+      const base = state.baseUrl.replace(/\/+$/, "");
+      setStatus("Modellər yüklənir...");
+      try {
+        const headers = {};
+        if (state.provider === "openrouter" && state.apiKey) {
+          headers["Authorization"] = `Bearer ${state.apiKey}`;
+        }
+        const res = await fetch(`${base}/models`, { headers });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        let items = Array.isArray(data?.data) ? data.data : [];
+
+        if (state.provider === "openrouter") {
+          const freeOnly = items.filter((m) => String(m.id || "").endsWith(":free"));
+          if (freeOnly.length) items = freeOnly;
+        }
+
+        const mapped = items
+          .map((m) => ({ id: m.id, name: m.id }))
+          .filter((m) => m.id);
+
+        if (!mapped.length) throw new Error("Boş siyahı");
+        fillModelSelect(mapped);
+        saveState();
+        setStatus(`${mapped.length} model yükləndi`);
+      } catch (e) {
+        setStatus("Siyahı alınmadı: " + e.message, true);
+      }
     }
 
     function loadState() {
@@ -433,10 +499,15 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) state = { ...state, ...JSON.parse(raw) };
       } catch {}
-      $("modelSelect").value = state.model || "openai/gpt-6-luna";
-      $("speedSelect").value = state.speed || "medium";
+
+      $("providerSelect").value = state.provider || "openrouter";
+      $("apiKey").value = state.apiKey || "";
+      $("baseUrl").value = state.baseUrl || (state.provider === "ollama" ? "http://localhost:11434/v1" : "https://openrouter.ai/api/v1");
       $("mcpEndpoint").value = state.mcpEndpoint || "";
-      $("headerModel").textContent = $("modelSelect").value;
+      $("speedSelect").value = state.speed || "medium";
+      $("apiKeyWrap").style.display = state.provider === "ollama" ? "none" : "block";
+      fillModelSelect(DEFAULT_MODELS[state.provider] || DEFAULT_MODELS.openrouter);
+      $("headerModel").textContent = `${state.provider === "ollama" ? "Ollama" : "OpenRouter"} · ${$("modelSelect").value}`;
 
       if (!state.chats.length) createChat(false);
       else renderSidebar();
@@ -480,7 +551,7 @@
       if (!chat || !chat.messages.length) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.innerHTML = "<h1>Bu gün nə yaradaq?</h1><p>Aşağıdan modeli və sürətini seçib sualını və ya Luau/MCP sorğunu yaz.</p>";
+        empty.innerHTML = "<h1>Bu gün nə yaradaq?</h1><p>OpenRouter (:free) üçün sol panelə API açarını yaz, ya da Ollama (lokal) seçib birbaşa başla.</p>";
         wrap.appendChild(empty);
         return;
       }
@@ -504,40 +575,6 @@
       $("messagesWrap").scrollTop = $("messagesWrap").scrollHeight;
     }
 
-    function extractText(res) {
-      if (typeof res === "string") return res;
-      if (res?.message?.content) {
-        if (typeof res.message.content === "string") return res.message.content;
-        if (Array.isArray(res.message.content)) return res.message.content.map((p) => p?.text || "").join("");
-      }
-      return JSON.stringify(res, null, 2);
-    }
-
-    async function loadPuterModels() {
-      if (!window.puter?.ai?.listModels) return setStatus("Puter listModels tapılmadı", true);
-      setStatus("Modellər yüklənir...");
-      try {
-        const models = await puter.ai.listModels();
-        const select = $("modelSelect");
-        const current = select.value;
-        select.innerHTML = "";
-        const seen = new Set();
-        models.forEach((m) => {
-          const id = m.puterId || m.id;
-          if (!id || seen.has(id)) return;
-          seen.add(id);
-          const opt = document.createElement("option");
-          opt.value = id;
-          opt.textContent = m.name ? `${m.name}` : id;
-          select.appendChild(opt);
-        });
-        if (seen.has(current)) select.value = current;
-        setStatus(`${seen.size} model yükləndi`);
-      } catch (e) {
-        setStatus("Model siyahısı alınmadı", true);
-      }
-    }
-
     $("prompt").addEventListener("input", () => {
       const el = $("prompt");
       el.style.height = "auto";
@@ -551,9 +588,12 @@
       }
     });
 
+    $("providerSelect").addEventListener("change", applyProviderUI);
     $("modelSelect").addEventListener("change", saveState);
     $("speedSelect").addEventListener("change", saveState);
-    $("refreshModels").addEventListener("click", loadPuterModels);
+    $("apiKey").addEventListener("change", saveState);
+    $("baseUrl").addEventListener("change", saveState);
+    $("refreshModels").addEventListener("click", refreshModels);
     $("newChatBtn").addEventListener("click", () => { createChat(); $("sidebar").classList.remove("open"); });
     $("menuBtn").addEventListener("click", () => $("sidebar").classList.toggle("open"));
 
@@ -577,7 +617,11 @@
       e.preventDefault();
       saveState();
 
-      if (!window.puter?.ai?.chat) return setStatus("Puter.js yüklənmədi", true);
+      if (state.provider === "openrouter" && !state.apiKey) {
+        setStatus("OpenRouter API açarı boşdur", true);
+        return;
+      }
+
       const text = $("prompt").value.trim();
       if (!text) return;
 
@@ -597,36 +641,36 @@
       $("sendBtn").disabled = true;
       setStatus(`Sorğu gedir (${state.speed})...`);
 
-      const payload = [
-        { role: "system", content: "You are KROXY AI, helping with Roblox Studio MCP workflows and clean Luau scripts." },
-        ...chat.messages
-      ];
+      const maxTokensMap = { low: 512, medium: 1200, high: 2500 };
+      const tempMap = { low: 0.3, medium: 0.6, high: 0.85 };
+
+      const payload = {
+        model: state.model,
+        messages: [
+          { role: "system", content: "You are KROXY AI, helping with Roblox Studio MCP workflows and clean Luau scripts." },
+          ...chat.messages
+        ],
+        max_tokens: maxTokensMap[state.speed] || 1200,
+        temperature: tempMap[state.speed] || 0.6
+      };
+
+      const headers = { "Content-Type": "application/json" };
+      if (state.provider === "openrouter") {
+        headers["Authorization"] = `Bearer ${state.apiKey}`;
+      }
 
       try {
-        const res = await puter.ai.chat(payload, {
-          model: state.model,
-          stream: true,
-          reasoning_effort: state.speed
+        const res = await fetch(`${state.baseUrl}/chat/completions`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload)
         });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
 
-        let full = "";
-        if (res && typeof res[Symbol.asyncIterator] === "function") {
-          aiBubble.textContent = "";
-          for await (const part of res) {
-            const chunk = part?.text ?? part?.delta?.content ?? "";
-            if (chunk) {
-              full += chunk;
-              aiBubble.textContent = full;
-              scrollBottom();
-            }
-          }
-        } else {
-          full = extractText(res);
-          aiBubble.textContent = full;
-        }
-
-        if (!full) full = "(Boş cavab)";
-        chat.messages.push({ role: "assistant", content: full });
+        const reply = data?.choices?.[0]?.message?.content || "(Boş cavab)";
+        aiBubble.textContent = reply;
+        chat.messages.push({ role: "assistant", content: reply });
         saveState();
         setStatus("Cavab alındı");
       } catch (err) {
