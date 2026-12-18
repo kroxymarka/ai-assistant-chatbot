@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KROXY AI — OpenRouter Free + Ollama</title>
+  <title>KROXY AI · Roblox Studio MCP</title>
   <style>
     :root {
       --bg: #0f0f10;
@@ -18,7 +18,6 @@
       --ok: #22c55e;
       --err: #ef4444;
     }
-
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -27,15 +26,9 @@
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
-
-    .layout {
-      display: flex;
-      height: 100dvh;
-      overflow: hidden;
-    }
-
+    .layout { display: flex; height: 100dvh; overflow: hidden; }
     .sidebar {
-      width: 270px;
+      width: 280px;
       background: var(--sidebar);
       border-right: 1px solid var(--border);
       display: flex;
@@ -43,61 +36,32 @@
       padding: 12px;
       gap: 10px;
       flex-shrink: 0;
+      overflow-y: auto;
     }
-
     .brand {
       font-weight: 700;
       font-size: 15px;
-      padding: 6px 8px;
+      padding: 6px 4px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text;
       color: transparent;
     }
-
-    .new-chat-btn {
+    .btn {
       width: 100%;
-      padding: 9px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
-    .new-chat-btn:hover { background: var(--panel-hover); }
-
-    .chat-list {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .chat-item {
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .chat-item:hover, .chat-item.active {
-      background: var(--panel);
-      color: var(--text);
-    }
-
-    .side-footer {
+    .btn:hover { background: var(--panel-hover); }
+    .box {
       border-top: 1px solid var(--border);
       padding-top: 10px;
       display: flex;
@@ -106,13 +70,7 @@
       font-size: 12px;
       color: var(--muted);
     }
-
-    .side-footer label {
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .side-footer input, .side-footer select {
+    .box input, .box select, .box textarea {
       width: 100%;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -122,14 +80,7 @@
       font-size: 12px;
       outline: none;
     }
-
-    .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
       height: 52px;
       border-bottom: 1px solid var(--border);
@@ -137,68 +88,12 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 16px;
-      gap: 10px;
     }
-
-    .mobile-menu-btn {
-      display: none;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .status-pill {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
+    .status-pill { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
     .dot.err { background: var(--err); }
-
-    .messages-wrap {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .messages {
-      width: 100%;
-      max-width: 760px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .empty-state {
-      margin: auto;
-      text-align: center;
-      padding: 40px 16px;
-    }
-    .empty-state h1 {
-      font-size: 26px;
-      margin: 0 0 8px;
-      font-weight: 600;
-    }
-    .empty-state p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
+    .messages-wrap { flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; align-items: center; }
+    .messages { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 16px; }
     .msg { display: flex; width: 100%; }
     .msg.user { justify-content: flex-end; }
     .msg.user .bubble {
@@ -206,30 +101,15 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 10px 16px;
-      max-width: 80%;
+      max-width: 82%;
       white-space: pre-wrap;
       font-size: 14.5px;
-      line-height: 1.5;
     }
-    .msg.ai .bubble {
-      width: 100%;
-      font-size: 14.5px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      color: var(--text);
-    }
-
-    .composer-area {
-      padding: 12px 16px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: linear-gradient(to top, var(--bg) 70%, transparent);
-    }
-
+    .msg.ai .bubble { width: 100%; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; }
+    .composer-area { padding: 12px 16px 18px; display: flex; flex-direction: column; align-items: center; }
     .composer-box {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -237,39 +117,19 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
-    .composer-box:focus-within { border-color: #4b4b52; }
-
     #prompt {
       width: 100%;
       background: transparent;
       border: none;
       color: var(--text);
-      font-family: inherit;
       font-size: 15px;
       resize: none;
-      max-height: 160px;
-      min-height: 24px;
+      max-height: 150px;
       outline: none;
-      line-height: 1.5;
     }
-
-    .composer-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .select-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .composer-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .select-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pill-select {
       background: #171718;
       color: var(--text);
@@ -277,12 +137,8 @@
       border-radius: 999px;
       padding: 6px 10px;
       font-size: 12px;
-      outline: none;
       cursor: pointer;
-      max-width: 220px;
     }
-    .pill-select:hover { background: var(--panel-hover); }
-
     .send-btn {
       width: 34px;
       height: 34px;
@@ -293,395 +149,226 @@
       font-weight: 700;
       font-size: 16px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
     }
-    .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    .hint {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 6px;
-      text-align: center;
-    }
-
-    @media (max-width: 760px) {
-      .sidebar {
-        position: fixed;
-        inset: 0 auto 0 0;
-        z-index: 30;
-        transform: translateX(-100%);
-        transition: transform 0.2s ease;
-      }
-      .sidebar.open { transform: translateX(0); }
-      .mobile-menu-btn { display: inline-block; }
-      .pill-select { max-width: 155px; font-size: 11.5px; }
-    }
+    .tools-list { font-size: 11px; color: var(--muted); max-height: 130px; overflow-y: auto; line-height: 1.4; }
   </style>
 </head>
 <body>
   <div class="layout">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar">
       <div class="brand">
         <span>KROXY AI</span>
-        <span style="font-size:11px; color:var(--muted);">NO PHONE / FREE</span>
+        <span style="font-size:11px; color:var(--muted);">MCP</span>
       </div>
-      <button class="new-chat-btn" id="newChatBtn">+ Yeni söhbət</button>
-      <div class="chat-list" id="chatList"></div>
 
-      <div class="side-footer">
+      <button class="btn" id="newChat">+ Yeni söhbət</button>
+
+      <div class="box">
         <div>
-          <label for="providerSelect">Provayder</label>
-          <select id="providerSelect">
-            <option value="openrouter">OpenRouter (:free API)</option>
+          <label>Provayder</label>
+          <select id="provider">
             <option value="ollama">Ollama (Lokal, API-siz)</option>
+            <option value="openrouter">OpenRouter (:free API)</option>
           </select>
         </div>
-
-        <div id="apiKeyWrap">
-          <label for="apiKey">OpenRouter API Key</label>
+        <div id="keyWrap" style="display:none;">
+          <label>OpenRouter API Key</label>
           <input id="apiKey" type="password" placeholder="sk-or-v1-..." />
         </div>
-
         <div>
-          <label for="baseUrl">Base URL</label>
-          <input id="baseUrl" value="https://openrouter.ai/api/v1" />
+          <label>Base URL</label>
+          <input id="baseUrl" value="http://localhost:11434/v1" />
         </div>
+      </div>
 
-        <div>
-          <label for="mcpEndpoint">Roblox Studio MCP Bridge (opsional)</label>
-          <input id="mcpEndpoint" placeholder="http://127.0.0.1:3000/mcp" />
-        </div>
-        <button class="new-chat-btn" id="testMcp" style="padding:7px 10px; font-size:12px;">MCP Test</button>
+      <div class="box">
+        <strong>Roblox_Studio MCP</strong>
+        <button class="btn" id="mcpInit">MCP Qoş (initialize)</button>
+        <button class="btn" id="mcpTools">Alətləri Gətir (tools/list)</button>
+        <div class="tools-list" id="toolsOut">Hələ qoşulmayıb.</div>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <button class="mobile-menu-btn" id="menuBtn">☰</button>
-          <span style="font-size:14px; font-weight:600;" id="headerModel">OpenRouter Free</span>
-        </div>
+        <span id="headerTitle" style="font-size:14px; font-weight:600;">KROXY AI · Roblox Studio MCP</span>
         <div class="status-pill">
-          <span class="dot" id="statusDot"></span>
-          <span id="statusText">Hazırdır</span>
+          <span class="dot" id="dot"></span>
+          <span id="status">Hazırdır</span>
         </div>
       </header>
 
-      <div class="messages-wrap" id="messagesWrap">
+      <div class="messages-wrap" id="wrap">
         <div class="messages" id="messages"></div>
       </div>
 
       <div class="composer-area">
-        <form class="composer-box" id="chatForm">
-          <textarea id="prompt" rows="1" placeholder="KROXY AI-a yaz..." required></textarea>
+        <form class="composer-box" id="form">
+          <textarea id="prompt" rows="1" placeholder="Roblox Studio üçün yaz..." required></textarea>
           <div class="composer-controls">
             <div class="select-group">
-              <select id="modelSelect" class="pill-select" title="Model seç"></select>
-
-              <select id="speedSelect" class="pill-select" title="Sürət / Düşünmə gücü">
+              <select id="model" class="pill-select">
+                <option value="qwen2.5-coder:7b">qwen2.5-coder:7b</option>
+                <option value="llama3.1:8b">llama3.1:8b</option>
+                <option value="gemma3:4b">gemma3:4b</option>
+                <option value="openrouter/auto">openrouter/auto</option>
+              </select>
+              <select id="speed" class="pill-select">
                 <option value="low">⚡ Sürətli (Low)</option>
                 <option value="medium" selected>⚖️ Balanslı (Medium)</option>
                 <option value="high">🧠 Dərin (High)</option>
               </select>
-
-              <button type="button" id="refreshModels" class="pill-select" title="Aktiv modelləri yüklə">↻ Siyahı</button>
+              <button type="button" id="refreshModels" class="pill-select">↻ Siyahı</button>
             </div>
-
-            <button type="submit" class="send-btn" id="sendBtn" title="Göndər">↑</button>
+            <button type="submit" class="send-btn">↑</button>
           </div>
         </form>
-        <div class="hint">Kart və nömrə tələb etmir. OpenRouter üçün açarı sol panelə yaz, Ollama üçün isə lokalda `ollama serve` işləsin.</div>
       </div>
     </main>
   </div>
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const STORAGE_KEY = "kroxy_or_ollama_free_v1";
+    const history = [];
 
-    const DEFAULT_MODELS = {
-      openrouter: [
-        { id: "openrouter/auto", name: "Auto (OpenRouter Free)" }
-      ],
-      ollama: [
-        { id: "qwen2.5-coder:7b", name: "qwen2.5-coder:7b (Luau/Kod)" },
-        { id: "llama3.1:8b", name: "llama3.1:8b" },
-        { id: "gemma3:4b", name: "gemma3:4b (Sürətli)" }
-      ]
-    };
-
-    let state = {
-      provider: "openrouter",
-      apiKey: "",
-      baseUrl: "https://openrouter.ai/api/v1",
-      mcpEndpoint: "",
-      model: "openrouter/auto",
-      speed: "medium",
-      activeId: null,
-      chats: []
-    };
-
-    function setStatus(text, isErr = false) {
-      $("statusText").textContent = text;
-      $("statusDot").className = isErr ? "dot err" : "dot";
+    function setStatus(text, err = false) {
+      $("status").textContent = text;
+      $("dot").className = err ? "dot err" : "dot";
     }
 
-    function saveState() {
-      state.provider = $("providerSelect").value;
-      state.apiKey = $("apiKey").value.trim();
-      state.baseUrl = $("baseUrl").value.trim().replace(/\/+$/, "");
-      state.mcpEndpoint = $("mcpEndpoint").value.trim();
-      state.model = $("modelSelect").value;
-      state.speed = $("speedSelect").value;
-      $("headerModel").textContent = `${state.provider === "ollama" ? "Ollama" : "OpenRouter"} · ${state.model}`;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function addMsg(role, text) {
+      const row = document.createElement("div");
+      row.className = "msg " + (role === "user" ? "user" : "ai");
+      const b = document.createElement("div");
+      b.className = "bubble";
+      b.textContent = text;
+      row.appendChild(b);
+      $("messages").appendChild(row);
+      $("wrap").scrollTop = $("wrap").scrollHeight;
+      return b;
     }
 
-    function applyProviderUI() {
-      const p = $("providerSelect").value;
-      const isOllama = p === "ollama";
-      $("apiKeyWrap").style.display = isOllama ? "none" : "block";
-      $("baseUrl").value = isOllama ? "http://localhost:11434/v1" : "https://openrouter.ai/api/v1";
-      fillModelSelect(DEFAULT_MODELS[p] || []);
-      saveState();
-    }
-
-    function fillModelSelect(list) {
-      const sel = $("modelSelect");
-      const prev = state.model;
-      sel.innerHTML = "";
-      list.forEach((m) => {
-        const opt = document.createElement("option");
-        opt.value = m.id;
-        opt.textContent = m.name || m.id;
-        sel.appendChild(opt);
+    async function mcpCall(method, params = {}) {
+      const r = await fetch("/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ method, params })
       });
-      if (list.some((m) => m.id === prev)) sel.value = prev;
-      else if (list.length) sel.value = list[0].id;
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || "MCP xətası");
+      return data.result;
     }
 
-    async function refreshModels() {
-      saveState();
-      const base = state.baseUrl.replace(/\/+$/, "");
+    $("mcpInit").onclick = async () => {
+      setStatus("MCP qoşulur...");
+      try {
+        const res = await mcpCall("initialize", {
+          protocolVersion: "2024-11-05",
+          capabilities: {},
+          clientInfo: { name: "KROXY-AI", version: "1.0.0" }
+        });
+        $("toolsOut").textContent = "Qoşuldu: " + (res?.serverInfo?.name || "Roblox_Studio");
+        setStatus("MCP qoşuldu");
+      } catch (e) {
+        $("toolsOut").textContent = "Xəta: " + e.message;
+        setStatus("MCP xətası", true);
+      }
+    };
+
+    $("mcpTools").onclick = async () => {
+      setStatus("Alətlər alınır...");
+      try {
+        const res = await mcpCall("tools/list", {});
+        const tools = res?.tools || [];
+        $("toolsOut").textContent = tools.length
+          ? tools.map(t => "• " + t.name).join("\n")
+          : "Alət tapılmadı.";
+        setStatus(`${tools.length} alət tapıldı`);
+      } catch (e) {
+        $("toolsOut").textContent = "Xəta: " + e.message;
+        setStatus("Alət xətası", true);
+      }
+    };
+
+    $("provider").onchange = () => {
+      const isOR = $("provider").value === "openrouter";
+      $("keyWrap").style.display = isOR ? "block" : "none";
+      $("baseUrl").value = isOR ? "https://openrouter.ai/api/v1" : "http://localhost:11434/v1";
+    };
+
+    $("refreshModels").onclick = async () => {
       setStatus("Modellər yüklənir...");
       try {
         const headers = {};
-        if (state.provider === "openrouter" && state.apiKey) {
-          headers["Authorization"] = `Bearer ${state.apiKey}`;
+        if ($("provider").value === "openrouter" && $("apiKey").value.trim()) {
+          headers["Authorization"] = "Bearer " + $("apiKey").value.trim();
         }
-        const res = await fetch(`${base}/models`, { headers });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        let items = Array.isArray(data?.data) ? data.data : [];
-
-        if (state.provider === "openrouter") {
-          const freeOnly = items.filter((m) => String(m.id || "").endsWith(":free"));
-          if (freeOnly.length) items = freeOnly;
+        const r = await fetch($("baseUrl").value.replace(/\/+$/, "") + "/models", { headers });
+        const d = await r.json();
+        let list = d?.data || [];
+        if ($("provider").value === "openrouter") {
+          const free = list.filter(m => String(m.id || "").endsWith(":free"));
+          if (free.length) list = free;
         }
-
-        const mapped = items
-          .map((m) => ({ id: m.id, name: m.id }))
-          .filter((m) => m.id);
-
-        if (!mapped.length) throw new Error("Boş siyahı");
-        fillModelSelect(mapped);
-        saveState();
-        setStatus(`${mapped.length} model yükləndi`);
-      } catch (e) {
-        setStatus("Siyahı alınmadı: " + e.message, true);
-      }
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state = { ...state, ...JSON.parse(raw) };
-      } catch {}
-
-      $("providerSelect").value = state.provider || "openrouter";
-      $("apiKey").value = state.apiKey || "";
-      $("baseUrl").value = state.baseUrl || (state.provider === "ollama" ? "http://localhost:11434/v1" : "https://openrouter.ai/api/v1");
-      $("mcpEndpoint").value = state.mcpEndpoint || "";
-      $("speedSelect").value = state.speed || "medium";
-      $("apiKeyWrap").style.display = state.provider === "ollama" ? "none" : "block";
-      fillModelSelect(DEFAULT_MODELS[state.provider] || DEFAULT_MODELS.openrouter);
-      $("headerModel").textContent = `${state.provider === "ollama" ? "Ollama" : "OpenRouter"} · ${$("modelSelect").value}`;
-
-      if (!state.chats.length) createChat(false);
-      else renderSidebar();
-      renderMessages();
-    }
-
-    function createChat(save = true) {
-      const id = "chat_" + Date.now();
-      state.chats.unshift({ id, title: "Yeni söhbət", messages: [] });
-      state.activeId = id;
-      if (save) saveState();
-      renderSidebar();
-      renderMessages();
-    }
-
-    function getActiveChat() {
-      return state.chats.find((c) => c.id === state.activeId) || state.chats[0];
-    }
-
-    function renderSidebar() {
-      const list = $("chatList");
-      list.innerHTML = "";
-      state.chats.forEach((c) => {
-        const el = document.createElement("div");
-        el.className = "chat-item" + (c.id === state.activeId ? " active" : "");
-        el.textContent = c.title || "Yeni söhbət";
-        el.onclick = () => {
-          state.activeId = c.id;
-          $("sidebar").classList.remove("open");
-          renderSidebar();
-          renderMessages();
-        };
-        list.appendChild(el);
-      });
-    }
-
-    function renderMessages() {
-      const wrap = $("messages");
-      const chat = getActiveChat();
-      wrap.innerHTML = "";
-      if (!chat || !chat.messages.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.innerHTML = "<h1>Bu gün nə yaradaq?</h1><p>OpenRouter (:free) üçün sol panelə API açarını yaz, ya da Ollama (lokal) seçib birbaşa başla.</p>";
-        wrap.appendChild(empty);
-        return;
-      }
-      chat.messages.forEach((m) => addMsgDOM(m.role, m.content));
-      scrollBottom();
-    }
-
-    function addMsgDOM(role, text) {
-      const row = document.createElement("div");
-      row.className = "msg " + (role === "user" ? "user" : "ai");
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
-      bubble.textContent = text;
-      row.appendChild(bubble);
-      $("messages").appendChild(row);
-      scrollBottom();
-      return bubble;
-    }
-
-    function scrollBottom() {
-      $("messagesWrap").scrollTop = $("messagesWrap").scrollHeight;
-    }
-
-    $("prompt").addEventListener("input", () => {
-      const el = $("prompt");
-      el.style.height = "auto";
-      el.style.height = Math.min(el.scrollHeight, 160) + "px";
-    });
-
-    $("prompt").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        $("chatForm").requestSubmit();
-      }
-    });
-
-    $("providerSelect").addEventListener("change", applyProviderUI);
-    $("modelSelect").addEventListener("change", saveState);
-    $("speedSelect").addEventListener("change", saveState);
-    $("apiKey").addEventListener("change", saveState);
-    $("baseUrl").addEventListener("change", saveState);
-    $("refreshModels").addEventListener("click", refreshModels);
-    $("newChatBtn").addEventListener("click", () => { createChat(); $("sidebar").classList.remove("open"); });
-    $("menuBtn").addEventListener("click", () => $("sidebar").classList.toggle("open"));
-
-    $("testMcp").addEventListener("click", async () => {
-      saveState();
-      if (!state.mcpEndpoint) return setStatus("MCP URL boşdur", true);
-      setStatus("MCP yoxlanır...");
-      try {
-        const r = await fetch(state.mcpEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} })
+        $("model").innerHTML = "";
+        list.forEach(m => {
+          const o = document.createElement("option");
+          o.value = m.id;
+          o.textContent = m.id;
+          $("model").appendChild(o);
         });
-        setStatus(r.ok ? `MCP OK (${r.status})` : `MCP xəta (${r.status})`, !r.ok);
-      } catch {
-        setStatus("MCP əlaqə xətası", true);
+        setStatus(`${list.length} model yükləndi`);
+      } catch (e) {
+        setStatus("Siyahı alınmadı", true);
       }
-    });
+    };
 
-    $("chatForm").addEventListener("submit", async (e) => {
+    $("newChat").onclick = () => {
+      history.length = 0;
+      $("messages").innerHTML = "";
+    };
+
+    $("form").onsubmit = async (e) => {
       e.preventDefault();
-      saveState();
-
-      if (state.provider === "openrouter" && !state.apiKey) {
-        setStatus("OpenRouter API açarı boşdur", true);
-        return;
-      }
-
       const text = $("prompt").value.trim();
       if (!text) return;
-
-      const chat = getActiveChat();
-      if (!chat.messages.length) {
-        chat.title = text.slice(0, 32);
-        renderSidebar();
-        $("messages").innerHTML = "";
-      }
-
-      chat.messages.push({ role: "user", content: text });
-      addMsgDOM("user", text);
       $("prompt").value = "";
-      $("prompt").style.height = "auto";
+      addMsg("user", text);
+      history.push({ role: "user", content: text });
 
-      const aiBubble = addMsgDOM("assistant", "...");
-      $("sendBtn").disabled = true;
-      setStatus(`Sorğu gedir (${state.speed})...`);
+      const aiBubble = addMsg("ai", "...");
+      setStatus("Sorğu gedir...");
 
-      const maxTokensMap = { low: 512, medium: 1200, high: 2500 };
-      const tempMap = { low: 0.3, medium: 0.6, high: 0.85 };
-
-      const payload = {
-        model: state.model,
-        messages: [
-          { role: "system", content: "You are KROXY AI, helping with Roblox Studio MCP workflows and clean Luau scripts." },
-          ...chat.messages
-        ],
-        max_tokens: maxTokensMap[state.speed] || 1200,
-        temperature: tempMap[state.speed] || 0.6
-      };
-
+      const maxTokens = { low: 512, medium: 1200, high: 2500 }[$("speed").value] || 1200;
       const headers = { "Content-Type": "application/json" };
-      if (state.provider === "openrouter") {
-        headers["Authorization"] = `Bearer ${state.apiKey}`;
+      if ($("provider").value === "openrouter" && $("apiKey").value.trim()) {
+        headers["Authorization"] = "Bearer " + $("apiKey").value.trim();
       }
 
       try {
-        const res = await fetch(`${state.baseUrl}/chat/completions`, {
+        const r = await fetch($("baseUrl").value.replace(/\/+$/, "") + "/chat/completions", {
           method: "POST",
           headers,
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            model: $("model").value,
+            messages: [
+              { role: "system", content: "You are KROXY AI connected to Roblox Studio MCP. Write clean Luau scripts." },
+              ...history
+            ],
+            max_tokens: maxTokens
+          })
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
-
+        const data = await r.json();
+        if (!r.ok) throw new Error(data?.error?.message || `HTTP ${r.status}`);
         const reply = data?.choices?.[0]?.message?.content || "(Boş cavab)";
         aiBubble.textContent = reply;
-        chat.messages.push({ role: "assistant", content: reply });
-        saveState();
+        history.push({ role: "assistant", content: reply });
         setStatus("Cavab alındı");
       } catch (err) {
-        aiBubble.textContent = "Xəta: " + (err?.message || String(err));
+        aiBubble.textContent = "Xəta: " + err.message;
         setStatus("Sorğu alınmadı", true);
-      } finally {
-        $("sendBtn").disabled = false;
       }
-    });
-
-    loadState();
+    };
   </script>
 </body>
 </html>
